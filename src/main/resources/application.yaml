@@ -1,0 +1,25 @@
+spring:
+
+  datasource:
+    url: jdbc:postgresql://postgres:5432/bankcards_users
+    username: alex_buraev
+    password: postgres
+  jpa:
+    hibernate:
+      ddl-auto: none
+    show-sql: true
+  liquibase:
+    enabled: true
+    change-log: classpath:db/changelog/db.changelog-master.yaml
+
+logging:
+  level:
+    liquibase: DEBUG
+    org.springframework.boot.autoconfigure.liquibase: DEBUG
+
+jwt:
+  secret: e90926be6d2f7f66865175906f4e65b86cc3425cd7301b37be06b153161bdbe0
+  access-token:
+    expiration: 900000
+  refresh-token:
+    expiration: 604800000
